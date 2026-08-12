@@ -64,7 +64,7 @@ img { display: block; max-width: 100%; }
 .reveal-delay-4 { transition-delay: 0.4s; }
 
 /* ── Page container ────────────────────────────────── */
-.page { max-width: 1360px; margin: 0 auto; }
+.page { width: 100%; }
 
 /* ═══════════════════════════════════════════════════
    MASTHEAD / NAV
