@@ -1,0 +1,155 @@
+/* ChatGPT-inspired dark theme
+   Neutral charcoal layers, quiet borders, soft elevation, and a restrained
+   warm cream accent. The portfolio's typography and editorial layout stay intact. */
+:root {
+  color-scheme: dark;
+  --ink: #ececec;
+  --paper: #212121;
+  --muted: #b4b4b4;
+  --rule: rgba(255, 255, 255, 0.10);
+  --accent: #e7dcc7;
+  --accent-light: #f1e8d6;
+  --surface: #2f2f2f;
+  --surface-hover: #3a3a3a;
+  --canvas: #171717;
+  --border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+body {
+  background: var(--canvas);
+}
+
+::selection {
+  background: rgba(231, 220, 199, 0.38);
+  color: #171717;
+}
+
+.page {
+  background: var(--paper);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.04),
+              0 24px 80px rgba(0, 0, 0, 0.30);
+}
+
+.masthead {
+  background: rgba(33, 33, 33, 0.88);
+  border-bottom-color: var(--rule);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
+}
+
+.hero-sub,
+.project-desc,
+.edu-deg {
+  color: #c7c7c7;
+}
+
+.headline .block,
+.stat-accent {
+  background: var(--accent);
+  color: #212121;
+  border-color: transparent;
+}
+
+.stat-accent {
+  border-radius: 14px;
+}
+
+.btn,
+.tag {
+  border-color: var(--rule);
+  border-radius: 999px;
+}
+
+.btn {
+  background: var(--surface);
+}
+
+.btn-primary {
+  background: #f4f4f4;
+  color: #171717;
+  border-color: #f4f4f4;
+}
+
+.btn:hover,
+.btn-primary:hover {
+  background: var(--surface-hover);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.tag {
+  background: var(--surface);
+  color: #d7d7d7;
+}
+
+.tag:hover {
+  background: var(--surface-hover);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.portrait,
+.project .cover {
+  background: var(--surface);
+  border-color: var(--rule) !important;
+  border-radius: 14px;
+}
+
+.portrait img,
+.project .cover img {
+  filter: brightness(0.84) saturate(0.78) contrast(1.04);
+  transition: filter 0.22s ease, transform 0.3s ease;
+}
+
+.portrait:hover img,
+.project:hover .cover img {
+  filter: brightness(0.98) saturate(0.92) contrast(1.02);
+}
+
+.project:hover .cover img {
+  transform: scale(1.008);
+}
+
+.stat:not(.stat-accent),
+.skills-grid,
+.edu-main,
+.edu-block,
+.callout {
+  background: var(--surface);
+  border-color: var(--rule);
+  border-radius: 12px;
+}
+
+.skills-col {
+  border-color: var(--rule);
+}
+
+.section,
+.section-head {
+  border-color: var(--rule);
+}
+
+.project-readmore {
+  color: var(--accent-light);
+  border-bottom-color: rgba(241, 232, 214, 0.55);
+}
+
+.project-readmore-muted {
+  color: var(--muted);
+  border-bottom-color: rgba(180, 180, 180, 0.45);
+}
+
+.contact {
+  background: var(--canvas);
+  color: var(--ink);
+  border-top-color: var(--rule);
+}
+
+.contact-sub {
+  color: var(--muted);
+}
+
+.colophon {
+  border-color: var(--rule);
+  color: var(--muted);
+}

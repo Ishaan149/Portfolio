@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="../" />
+  <title>Ishaan Kurmi — Dark Mode Concept</title>
+  <meta name="description" content="Dark mode concept for Ishaan Kurmi's portfolio." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,400&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="concepts/dark.css" />
+</head>
+<body>
+
+<div class="page dark-concept" id="app">
+  <div id="section-masthead"></div>
+  <div id="section-hero"></div>
+  <div id="section-work"></div>
+  <div id="section-skills"></div>
+  <div id="section-education"></div>
+  <div id="section-contact"></div>
+</div>
+
+<script>
+  const sections = [
+    'masthead',
+    'hero',
+    'work',
+    'skills',
+    'education',
+    'contact',
+  ];
+
+  Promise.all(
+    sections.map((name) =>
+      fetch(`sections/${name}.html`)
+        .then((r) => r.text())
+        .then((html) => {
+          document.getElementById(`section-${name}`).innerHTML = html;
+        })
+    )
+  ).then(initReveal);
+
+  function initReveal() {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+
+    document.querySelectorAll('.hero .reveal').forEach((el, i) => {
+      setTimeout(() => el.classList.add('in'), i * 80);
+    });
+
+    document.querySelectorAll('.reveal:not(.hero .reveal)').forEach((el) => {
+      observer.observe(el);
+    });
+  }
+</script>
+</body>
+</html>
